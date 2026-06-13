@@ -1,0 +1,2 @@
+road_age_years,road_length_km,avg_daily_vehicles,total_complaints,recent_complaints_6months,complaint_severity_avg,Months_Since_Last_Inspection,zone,road_type,road_material,traffic_load,rainfall_level,water_logging_frequency,maintenance_frequency,maintenance_quality,reported_issues,current_condition
+40,10,20000,300,120,5,90,Urban,Highway,Asphalt,High,High,Frequent,Rare,Poor,Cracks,Average

@@ -1,0 +1,166 @@
+{% extends 'dashboard_base.html' %}
+
+{% block dashboard_content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-0 text-gray-800 fw-bold">Track Complaints</h2>
+            <p class="text-muted mb-0">Follow the progress of your submitted infrastructure reports.</p>
+        </div>
+    </div>
+
+    <!-- Search/Filter -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-body bg-light border-bottom d-flex justify-content-between align-items-center rounded">
+            <div class="input-group" style="max-width: 400px;">
+                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search by ID or Location...">
+            </div>
+            <div>
+                <span class="text-muted small me-2"><i class="fa-solid fa-filter"></i> Filter:</span>
+                <select class="form-select form-select-sm d-inline-block w-auto" id="statusFilter">
+                    <option value="All">All Statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    {% if complaints %}
+    <div class="row" id="complaintsList">
+        {% for c in complaints %}
+        <div class="col-12 mb-4 complaint-item" data-status="{{ c.status }}">
+            <div class="card shadow-sm border-0 border-start border-4
+                    {% if c.status == 'Submitted' %} border-primary
+                    {% elif c.status == 'Under Review' %} border-warning
+                    {% elif c.status == 'In Progress' %} border-info
+                    {% elif c.status == 'Resolved' or c.status == 'Closed' %} border-success {% endif %}">
+
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-secondary me-3 px-3 py-2 fs-6">#{{ "%04d" | format(c.id) }}</span>
+                        <div>
+                            <h5 class="mb-0 fw-bold">{{ c.complaint_type }} Issue</h5>
+                            <p class="small text-muted mb-0"><i class="fa-solid fa-user me-1"></i>{{ c.fullname }}</p>
+                        </div>
+                    </div>
+                    <span class="badge px-3 py-2 fs-6
+                            {% if c.status == 'Submitted' %} bg-primary
+                            {% elif c.status == 'Under Review' %} bg-warning text-dark
+                            {% elif c.status == 'In Progress' %} bg-info text-dark
+                            {% elif c.status == 'Resolved' %} bg-success
+                            {% elif c.status == 'Closed' %} bg-dark {% endif %}">
+                        {{ c.status }}
+                    </span>
+                </div>
+
+                <div class="card-body py-4">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <p class="text-muted mb-1 small text-uppercase fw-bold"><i
+                                    class="fa-solid fa-location-dot me-1"></i> Location</p>
+                            <p class="fw-medium mb-3">{{ c.location }}</p>
+
+                            <p class="text-muted mb-1 small text-uppercase fw-bold"><i
+                                    class="fa-solid fa-calendar me-1"></i> Reported On</p>
+                            <p class="mb-0">{{ c.created_at[:10] }}</p>
+                        </div>
+
+                        <!-- Tracking Progress Bar -->
+                        <div class="col-md-7 border-start ps-md-4">
+                            <p class="text-muted mb-3 small text-uppercase fw-bold"><i
+                                    class="fa-solid fa-bars-progress me-1"></i> Resolution Progress</p>
+
+                            <div class="position-relative m-4">
+                                <div class="progress" style="height: 4px;">
+                                    {% set progress = 0 %}
+                                    {% if c.status == 'Submitted' %}{% set progress = 5 %}
+                                    {% elif c.status == 'Under Review' %}{% set progress = 25 %}
+                                    {% elif c.status == 'In Progress' %}{% set progress = 60 %}
+                                    {% elif c.status == 'Resolved' or c.status == 'Closed' %}{% set progress = 100 %}
+                                    {% endif %}
+                                    <div class="progress-bar bg-success" role="progressbar"
+                                        style="width: {{ progress }}%;" aria-valuenow="{{ progress }}" aria-valuemin="0"
+                                        aria-valuemax="100"></div>
+                                </div>
+
+                                <!-- Dots -->
+                                <button type="button"
+                                    class="position-absolute top-0 start-0 translate-middle btn btn-sm btn-{{ 'success' if progress >= 5 else 'secondary' }} rounded-pill"
+                                    style="width: 2rem; height:2rem;">1</button>
+                                <button type="button"
+                                    class="position-absolute top-0 start-50 translate-middle btn btn-sm btn-{{ 'success' if progress >= 60 else 'secondary' }} rounded-pill"
+                                    style="width: 2rem; height:2rem;">2</button>
+                                <button type="button"
+                                    class="position-absolute top-0 start-100 translate-middle btn btn-sm btn-{{ 'success' if progress >= 100 else 'secondary' }} rounded-pill"
+                                    style="width: 2rem; height:2rem;">3</button>
+
+                                <!-- Labels -->
+                                <div class="d-flex justify-content-between mt-3 px-1 small text-muted font-weight-bold">
+                                    <span>Submitted</span>
+                                    <span>In Progress</span>
+                                    <span>Resolved</span>
+                                </div>
+                            </div>
+
+                            {% if c.remarks %}
+                            <div class="mt-4 bg-light p-3 rounded border">
+                                <p class="text-dark small text-uppercase fw-bold mb-1"><i
+                                        class="fa-solid fa-comment-dots text-primary me-1"></i> Official Authority
+                                    Remarks</p>
+                                <p class="mb-0 fst-italic text-secondary">"{{ c.remarks }}"</p>
+                                <small class="d-block text-end mt-2 text-muted">Updated: {{ c.updated_at[:10] }}</small>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 bg-white rounded shadow-sm">
+        <i class="fa-solid fa-clipboard-check text-muted opacity-25" style="font-size: 5rem;"></i>
+        <h4 class="mt-4 text-secondary">No Reports Yet</h4>
+        <p class="text-muted">You haven't submitted any complaints to the municipal board.</p>
+        <a href="{{ url_for('submit_complaint') }}" class="btn btn-primary mt-3 px-4 py-2 hover-effect">Report an Issue
+            Now</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const items = document.querySelectorAll('.complaint-item');
+
+        function filterItems() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = statusFilter.value;
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const status = item.getAttribute('data-status');
+
+                const matchesSearch = text.includes(searchTerm);
+                const matchesStatus = filterValue === 'All' || status.includes(filterValue);
+
+                if (matchesSearch && matchesStatus) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('keyup', filterItems);
+        statusFilter.addEventListener('change', filterItems);
+    });
+</script>
+{% endblock %}

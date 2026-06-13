@@ -1,0 +1,131 @@
+{% extends 'dashboard_base.html' %}
+
+{% block dashboard_content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-0 text-gray-800 fw-bold">Citizen Dashboard</h2>
+            <p class="text-muted mb-0">Overview of your submitted reports and their current status.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('submit_complaint') }}" class="btn btn-primary shadow-sm hover-effect">
+                <i class="fa-solid fa-plus me-2"></i> Submit New Report
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Cards Row -->
+    <div class="row mb-5">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <a href="{{ url_for('track_complaints') }}" class="text-decoration-none">
+                <div
+                    class="card border-left-primary shadow-sm h-100 py-2 border-start border-4 border-primary hover-effect">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1 fw-bold">
+                                    Total Submissions</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ total_complaints }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-folder-open fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            {% if active_count > 0 %}
+            <a href="{{ url_for('track_complaints') }}" class="text-decoration-none">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect"
+                    style="border-left-color: var(--status-in-progress) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1 fw-bold"
+                                    style="color: var(--status-in-progress) !important;">
+                                    Active Cases</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ active_count }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-spinner fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <div class="card shadow-sm h-100 py-2 border-start border-4 opacity-75"
+                style="border-left-color: var(--status-in-progress) !important;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1 fw-bold"
+                                style="color: var(--status-in-progress) !important;">
+                                Active Cases</div>
+                            <div class="h6 mb-0 font-weight-bold text-gray-600">No Active Cases</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fa-solid fa-spinner fa-2x text-muted opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            {% if resolved_count > 0 %}
+            <a href="{{ url_for('track_complaints') }}" class="text-decoration-none">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect border-success">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1 fw-bold">
+                                    Resolved Issues</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ resolved_count }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-check-double fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <div class="card shadow-sm h-100 py-2 border-start border-4 border-success opacity-75">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1 fw-bold">
+                                Resolved Issues</div>
+                            <div class="h6 mb-0 font-weight-bold text-gray-600">No Resolved Issues</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fa-solid fa-check-double fa-2x text-muted opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header py-3 bg-white">
+            <h6 class="m-0 font-weight-bold text-primary fw-bold">Quick Actions</h6>
+        </div>
+        <div class="card-body text-center py-5">
+            <a href="{{ url_for('track_complaints') }}" class="btn btn-outline-secondary btn-lg px-5 mx-2 hover-effect">
+                <i class="fa-solid fa-magnifying-glass-location me-2"></i> View Tracking History
+            </a>
+            <a href="{{ url_for('submit_complaint') }}" class="btn btn-primary btn-lg px-5 mx-2 hover-effect">
+                <i class="fa-solid fa-file-signature me-2"></i> Report Infrastructure Issue
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

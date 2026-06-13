@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-light border-bottom py-5"
+    style="border-bottom-color: var(--gov-gold) !important; border-bottom-width: 4px !important;">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold text-dark">Data Privacy Policy</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            Information on how your personal data is collected, stored, and utilized.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5 my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5 text-dark" style="line-height: 1.8;">
+
+                    <p class="text-muted"><i class="fa-solid fa-clock me-1"></i> Last Updated: October 2026</p>
+                    <hr class="mb-5">
+
+                    <h4 class="fw-bold mb-3" style="color: var(--navy-blue);"><i class="fa-solid fa-database me-2"></i>
+                        1. Information Collection</h4>
+                    <p>When you register on the Municipal Portal, we collect structural demographic data including your
+                        Legal Name, Contact Number, Email Address, and Residential Address. This is mandated to prevent
+                        fraudulent complaints and ensure accountability in civic reporting.</p>
+
+                    <h4 class="fw-bold mb-3 mt-5" style="color: var(--navy-blue);"><i
+                            class="fa-solid fa-location-crosshairs me-2"></i> 2. Geolocation Data</h4>
+                    <p>Our complaint submission module uses Leaflet mapping technology to collect precise latitude and
+                        longitude coordinates when you submit a report. This data is strictly associated with the
+                        physical infrastructure issue and not your personal continuous location.</p>
+
+                    <h4 class="fw-bold mb-3 mt-5" style="color: var(--navy-blue);"><i
+                            class="fa-solid fa-robot me-2"></i> 3. Machine Learning Analytics</h4>
+                    <p>Aggregated, anonymized data from public complaints may be utilized to train our predictive
+                        maintenance models (Road Degradation and Streetlight Failure). Personal Identifiable Information
+                        (PII) is completely stripped before any dataset enters the ML pipeline.</p>
+
+                    <h4 class="fw-bold mb-3 mt-5" style="color: var(--navy-blue);"><i
+                            class="fa-solid fa-shield-halved me-2"></i> 4. Data Security & Sharing</h4>
+                    <p>All stored passwords are cryptographically hashed. Your personal contact information will never
+                        be sold to third-party commercial entities. It is explicitly shared only with:</p>
+                    <ul>
+                        <li>Authorized Municipal Engineers and Dispatch Teams</li>
+                        <li>Law Enforcement Authorities (strictly under subpoena)</li>
+                    </ul>
+
+                    <div class="mt-5 p-4 bg-light rounded text-center border">
+                        <p class="mb-0 fw-bold">By using this portal, you consent to the storage and processing of your
+                            data as outlined by the Municipal Government Data Protection Act of 2025.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

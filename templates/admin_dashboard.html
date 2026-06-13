@@ -1,0 +1,108 @@
+{% extends 'dashboard_base.html' %}
+
+{% block dashboard_content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-0 text-gray-800 fw-bold">Authority Overview</h2>
+            <p class="text-muted mb-0">City-wide analytics and performance tracking.</p>
+        </div>
+    </div>
+
+    <!-- Summary Cards Row -->
+    <div class="row mb-5">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <a href="{{ url_for('admin_complaints', filter='all') }}" class="text-decoration-none h-100">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect"
+                    style="border-left-color: var(--navy-blue) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-uppercase mb-1 fw-bold"
+                                    style="color: var(--navy-blue);">Total Complaints</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ stats.total }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-folder-open fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <a href="{{ url_for('admin_complaints', filter='Pending') }}" class="text-decoration-none h-100">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect"
+                    style="border-left-color: var(--status-submitted) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-uppercase mb-1 fw-bold"
+                                    style="color: var(--status-submitted);">Pending Review</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ stats.pending }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-hourglass-start fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <a href="{{ url_for('admin_complaints', filter='InProgress') }}" class="text-decoration-none h-100">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect"
+                    style="border-left-color: var(--status-in-progress) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-uppercase mb-1 fw-bold"
+                                    style="color: var(--status-in-progress);">In Progress</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ stats.in_progress }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-person-digging fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <a href="{{ url_for('admin_complaints', filter='High') }}" class="text-decoration-none h-100">
+                <div class="card shadow-sm h-100 py-2 border-start border-4 hover-effect"
+                    style="border-left-color: var(--status-high-risk) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-uppercase mb-1 fw-bold"
+                                    style="color: var(--status-high-risk);">High Risk Cases</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ stats.high_priority }}</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-triangle-exclamation fa-2x text-muted opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Central Access Button -->
+    <div class="row mb-5 justify-content-center py-5 bg-light rounded shadow-inner">
+        <div class="col-md-8 text-center">
+            <h4 class="fw-bold mb-4" style="color: var(--navy-blue);">Manage Infrastructure Reports</h4>
+            <a href="{{ url_for('admin_complaints', filter='all') }}" class="btn btn-primary btn-lg px-5 py-3 shadow hover-effect fw-bold" 
+                style="background-color: var(--navy-blue); border-radius: 12px; border: none; font-size: 1.25rem;">
+                <i class="fa-solid fa-list-check me-2"></i> Open Complaints Database
+            </a>
+            <p class="text-muted mt-4">Access the full database for detailed case reviews and official actions.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITYGUARD</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-gov py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+                <i class="fa-solid fa-building-columns fs-3 me-3"></i>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold"> CityGuard – Civic Issue Reporting & Management Portal</h1>
+                    <small class="opacity-75" style="font-size: 0.8rem;"> A unified platform for reporting and managing
+                        civic issues efficiently</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="{{ url_for('home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="{{ url_for('how_it_works') }}">How it Works</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="{{ url_for('about') }}">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container mt-4">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-5 mt-auto"
+        style="background-color: var(--bg-surface); border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-building-columns me-2"></i> CityGuard
+                    </h5>
+                    <p class="opacity-75 mb-0">An AI-powered civic issue management platform that helps citizens report
+                        problems and assists authorities in prioritizing and resolving them using predictive analytics
+                        and intelligent insights.</p>
+                </div>
+                <div class="col-md-3 offset-md-1">
+                    <h6 class="text-uppercase fw-bold mb-3" style="color: var(--gov-gold);">Quick Links</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="{{ url_for('how_it_works') }}"
+                                class="text-black text-decoration-none opacity-75">How it Works</a></li>
+                        <li class="mb-2"><a href="{{ url_for('privacy') }}"
+                                class="text-black text-decoration-none opacity-75">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="{{ url_for('guidelines') }}"
+                                class="text-black text-decoration-none opacity-75">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-4 border-top border-secondary opacity-50">
+                <small>&copy; 2026 Municipal Configuration Platform. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

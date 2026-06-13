@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold text-primary mb-4">About CityGuard Portal</h1>
+            <p class="lead text-muted">
+                CityGuard is an advanced, AI-powered municipal management platform designed to bridge the gap between citizens and local government. Our mission is to transform urban infrastructure maintenance through community engagement and intelligent insights.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-5 bg-light rounded-4 shadow-sm border">
+                <h4 class="fw-bold mb-3">Our Vision</h4>
+                <p class="text-muted mb-0">
+                    To create smarter, safer, and more responsive cities where every infrastructure issue is reported instantly and resolved efficiently using the power of data and community collaboration.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                <i class="fa-solid fa-bolt-lightning fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Real-time Reporting</h5>
+                <p class="text-muted small mb-0">Citizens can report road damage or streetlight failures in seconds with precise GPS locations.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                <i class="fa-solid fa-robot fs-1 text-info mb-3"></i>
+                <h5 class="fw-bold">AI Analytics</h5>
+                <p class="text-muted small mb-0">Our predictive models analyze infrastructure health to identify likely failures before they even happen.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                <i class="fa-solid fa-magnifying-glass-chart fs-1 text-success mb-3"></i>
+                <h5 class="fw-bold">Transparency</h5>
+                <p class="text-muted small mb-0">Track your complaint from submission to resolution with live status updates on your personalized portal.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                <i class="fa-solid fa-list-check fs-1 text-warning mb-3"></i>
+                <h5 class="fw-bold">Efficient Prioritization</h5>
+                <p class="text-muted small mb-0">Municipal officials receive AI-prioritized tasks, ensuring high-impact issues are solved first.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-primary text-white p-5 rounded-4 shadow">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="fw-bold mb-3">Ready to contribute to your city?</h2>
+                <p class="opacity-75 mb-0">Join thousands of citizens in making our urban spaces safer and more efficient.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                <a href="{{ url_for('register') }}" class="btn btn-light btn-lg fw-bold px-4">Get Started Today</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.text-primary { color: #1e3a8a !important; }
+.bg-primary { background-color: #1e3a8a !important; }
+.shadow-sm { box-shadow: 0 .125rem .25rem rgba(0,0,0,0.075)!important; }
+.rounded-4 { border-radius: 1rem !important; }
+</style>
+{% endblock %}

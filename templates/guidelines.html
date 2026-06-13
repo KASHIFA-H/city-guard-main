@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel py-5 mb-5 mx-3 mt-4 text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold text-gradient">Filing a Complaint</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            Follow these simple, step-by-step instructions to report an infrastructure issue and track its resolution.
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card bg-surface border-0 shadow-sm p-5 mb-4 position-relative hover-effect">
+                <div class="position-absolute align-items-center justify-content-center d-flex fw-bold display-6 text-white" style="top: -20px; left: -20px; width: 70px; height: 70px; background: var(--primary); border-radius: 50%; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);">
+                    1
+                </div>
+                <h3 class="fw-bold mb-3 ms-4 text-black">Create an Account or Login</h3>
+                <p class="text-muted ms-4 mb-0" style="font-size: 1.1rem; line-height: 1.6;">
+                    Before filing a complaint, you must verify your identity. Click the <strong>Register</strong> button in the top navigation bar to create a Citizen Account using your full name and email address. If you already have an account, simply <strong>Login</strong>. This ensures we can contact you regarding updates to your report.
+                </p>
+                <div class="ms-4 mt-4">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary px-4 me-2">Register Now</a>
+                    <a href="{{ url_for('public_login') }}" class="btn btn-outline px-4">Login</a>
+                </div>
+            </div>
+
+            <div class="card bg-surface border-0 shadow-sm p-5 mb-4 position-relative hover-effect" style="margin-left: 2rem;">
+                <div class="position-absolute align-items-center justify-content-center d-flex fw-bold display-6 text-white" style="top: -20px; left: -20px; width: 70px; height: 70px; background: var(--secondary); border-radius: 50%; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);">
+                    2
+                </div>
+                <h3 class="fw-bold mb-3 ms-4 text-black">Submit the Issue Details</h3>
+                <p class="text-muted ms-4 mb-0" style="font-size: 1.1rem; line-height: 1.6;">
+                    Once logged into your Citizen Dashboard, click <strong>"Submit Complaint"</strong> in the sidebar. Fill out the form by selecting the category (Road or Streetlight), typing in the exact physical location of the damage, and providing a descriptive summary of the problem. Provide as much detail as possible to help dispatchers assess severity.
+                </p>
+            </div>
+
+            <div class="card bg-surface border-0 shadow-sm p-5 mb-4 position-relative hover-effect" style="margin-left: 4rem;">
+                <div class="position-absolute align-items-center justify-content-center d-flex fw-bold display-6 text-white" style="top: -20px; left: -20px; width: 70px; height: 70px; background: var(--accent); border-radius: 50%; box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);">
+                    3
+                </div>
+                <h3 class="fw-bold mb-3 ms-4 text-black">Track the Resolution Progress</h3>
+                <p class="text-muted ms-4 mb-0" style="font-size: 1.1rem; line-height: 1.6;">
+                    Your report is instantly forwarded to the administrator dashboard. You will receive a unique <strong>Complaint ID</strong> (e.g., #0024). Visit the <strong>"Track Complaints"</strong> section on your dashboard to view live updates from municipal workers. The status will update from <em>Submitted</em> to <em>In Progress</em> and finally <em>Resolved</em> once repairs are completed!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

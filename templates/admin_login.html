@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5 my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0 hover-effect border-top border-4"
+                style="border-top-color: var(--gov-gold) !important;">
+                <div class="card-header bg-white text-center py-4 border-bottom-0">
+                    <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-user-shield fs-4" style="color: var(--gov-gold);"></i>
+                    </div>
+                    <h2 class="fw-bold h4 mb-0">Authorized Personnel</h2>
+                    <p class="text-muted small mt-2 mb-0 text-danger fw-semibold">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i> Restricted Government Access
+                    </p>
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <form method="POST" action="{{ url_for('admin_login') }}">
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-medium text-dark">Official Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i
+                                        class="fa-solid fa-envelope"></i></span>
+                                <input type="email" id="email" name="email" class="form-control border-start-0"
+                                    placeholder="e.g. name@gov.in" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-medium text-dark">Secure Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i
+                                        class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="password" name="password" class="form-control border-start-0"
+                                    required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-2 fw-bold"
+                            style="background-color: var(--gov-gold); color: var(--navy-blue); border: none;">Authenticate
+                            Login</button>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center border-top py-3">
+                    <small class="text-muted"><i class="fa-solid fa-shield-halved me-1"></i> Unauthorized access is
+                        strictly prohibited.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'dashboard_base.html' %}
+
+{% block dashboard_content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-0 text-gray-800 fw-bold">Manage Case #{{ "%04d" | format(complaint.id) }}</h2>
+            <p class="text-muted mb-0">Review details and execute official action.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light border shadow-sm">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Complaint Details Box -->
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between">
+                    <h6 class="m-0 fw-bold text-primary"><i class="fa-solid fa-file-invoice me-2"></i> Citizen Report
+                        Details</h6>
+                    <span class="badge bg-secondary">Reported: {{ complaint.created_at[:10] }}</span>
+                </div>
+
+                <div class="card-body px-4 py-4">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-uppercase text-muted small fw-bold mb-1">Citizen Details</p>
+                            <p class="mb-0 fw-semibold text-dark"><i class="fa-solid fa-user me-2 text-primary"></i>{{
+                                complaint.fullname }}</p>
+                            <p class="small text-muted mb-0 ms-4">{{ complaint.email }}</p>
+                        </div>
+                        <div class="col-md-6 border-start ps-4">
+                            <p class="text-uppercase text-muted small fw-bold mb-1">Location Data</p>
+                            <p class="mb-0 fw-semibold text-dark"><i
+                                    class="fa-solid fa-map-pin me-2 text-primary"></i>{{ complaint.location }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 bg-light p-3 rounded border">
+                        <p class="text-uppercase text-muted small fw-bold mb-2">Category: <span class="text-dark">{{
+                                complaint.complaint_type }}</span></p>
+                        <p class="mb-0">{{ complaint.description }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-uppercase text-muted small fw-bold mb-2">Attached Evidence</p>
+                        {% if complaint.image_path %}
+                        <img src="{{ url_for('static', filename='images/uploads/' + complaint.image_path) }}"
+                            class="img-fluid rounded border shadow-sm" alt="Citizen Evidence"
+                            style="max-height: 400px; width: 100%; object-fit: contain; background: #f8f9fa;">
+                        {% else %}
+                        <div class="p-4 text-center bg-light rounded border border-dashed">
+                            <i class="fa-solid fa-image-slash fs-3 text-muted mb-2"></i>
+                            <p class="mb-0 text-muted fst-italic">No visual evidence provided by citizen.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Update Tracking Form -->
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow-sm h-100 border-0 border-top border-4"
+                style="border-top-color: var(--gov-gold) !important;">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="m-0 fw-bold" style="color: var(--navy-blue);"><i class="fa-solid fa-gavel me-2"></i>
+                        Official Action Override</h6>
+                </div>
+
+                <div class="card-body px-4 py-4">
+                    <form method="POST" action="{{ url_for('manage_complaint', id=complaint.id) }}">
+
+                        <div class="mb-4 p-3 bg-light rounded border">
+                            <label for="status" class="form-label fw-bold text-dark mb-1">Case Status</label>
+                            <select id="status" name="status" class="form-select form-select-lg fw-semibold"
+                                style="border-color: var(--navy-blue);">
+                                <option value="Submitted" {% if complaint.status=='Submitted' %}selected{% endif %}>
+                                    Submitted (Awaiting Review)</option>
+                                <option value="Under Review" {% if complaint.status=='Under Review' %}selected{% endif
+                                    %}>Under Review (Assigned Analyst)</option>
+                                <option value="In Progress" {% if complaint.status=='In Progress' %}selected{% endif %}>
+                                    In Progress (Dispatched Team)</option>
+                                <option value="Resolved" {% if complaint.status=='Resolved' %}selected{% endif %}>
+                                    Resolved (Work Complete)</option>
+                                <option value="Closed" {% if complaint.status=='Closed' %}selected{% endif %}>Closed
+                                    (Archived)</option>
+                            </select>
+                        </div>
+
+                        <!-- Priority Display (Read-Only) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase text-muted">AI-Assigned Priority</label>
+                            <div class="p-3 rounded border bg-light d-flex align-items-center">
+                                <i class="fa-solid fa-shield-halved me-3 fs-4 text-primary"></i>
+                                <div>
+                                    <span class="badge 
+                                        {% if complaint.priority == 'High' %} bg-danger
+                                        {% elif complaint.priority == 'Medium' %} bg-warning text-dark
+                                        {% else %} bg-secondary {% endif %} fs-6">
+                                        {{ complaint.priority }}
+                                    </span>
+                                    <span class="ms-2 text-muted small fst-italic">(Assigned by LLM Analysis)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Remarks Display (Read-Only) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase text-muted">LLM Analysis Logic / Remarks</label>
+                            <div class="p-3 rounded border bg-light border-start border-4 border-info">
+                                <p class="mb-0 text-dark" style="line-height: 1.6;">{{ complaint.remarks if complaint.remarks else 'No specific analysis remarks available.' }}</p>
+                            </div>
+                            <div class="form-text mt-2"><i class="fa-solid fa-lock me-1"></i> This assessment is locked to maintain audit integrity.</div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm"
+                            style="background-color: var(--navy-blue);">
+                            <i class="fa-solid fa-floppy-disk me-2"></i> Update Record Officially
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
